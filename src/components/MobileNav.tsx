@@ -1,18 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/utils/cn';
 
 const navLinks = [
-  {
-    title: 'about',
-    href: '/about',
-  },
-  {
-    title: 'projects',
-    href: '/projects',
-  },
+  { title: 'About', href: '/about' },
+  { title: 'Projects', href: '/projects' },
 ];
 
 export default function MobileNav({
@@ -22,18 +16,31 @@ export default function MobileNav({
   className?: string;
   closeNav: () => void;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <nav className={cn(className)}>
       {navLinks.map((link, idx) => (
-        <motion.p key={idx} className="overflow-hidden">
-          <Link
-            href={link.href}
-            onClick={closeNav}
-            className="uppercase text-4xl font-bold"
+        <p key={link.href} className="overflow-hidden">
+          <motion.span
+            className="block"
+            initial={reduceMotion ? false : { y: '100%' }}
+            animate={{ y: 0 }}
+            transition={{
+              duration: 0.7,
+              delay: idx * 0.08,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           >
-            {link.title}
-          </Link>
-        </motion.p>
+            <Link
+              href={link.href}
+              onClick={closeNav}
+              className="font-display text-display font-black uppercase"
+            >
+              {link.title}
+            </Link>
+          </motion.span>
+        </p>
       ))}
     </nav>
   );

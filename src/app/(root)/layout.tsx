@@ -9,7 +9,7 @@ export default function layout({
   return (
     <>
       <Nav />
-      <div className="mt-[15vh]">{children}</div>
+      <div className="pt-24 md:pt-28">{children}</div>
       <Footer />
     </>
   );

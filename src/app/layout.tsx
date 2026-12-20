@@ -1,18 +1,21 @@
 import type { Metadata } from 'next';
-import { Raleway, Rouge_Script } from 'next/font/google';
-import Gradient from '@/components/Gradient';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
+// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 
-const ralewaySans = Raleway({
-  variable: '--font-raleway',
+const archivo = Archivo({
+  variable: '--font-archivo',
   subsets: ['latin'],
+  axes: ['wdth'],
+  display: 'swap',
 });
 
-const rougeScript = Rouge_Script({
-  weight: '400',
-  variable: '--font-rouge-script',
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -29,9 +32,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${rougeScript.variable} ${ralewaySans.variable} antialiased`}
+        className={`${archivo.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
-        <Gradient />
         <main>{children}</main>
         <Analytics />
       </body>

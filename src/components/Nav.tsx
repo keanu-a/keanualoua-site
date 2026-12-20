@@ -5,84 +5,78 @@ import Link from 'next/link';
 import Hamburger from 'hamburger-react';
 import Time from './Time';
 import StaggerReelText from './ui/StaggerReelText';
+import MicroLabel from './ui/MicroLabel';
 import { cn } from '@/utils/cn';
 import MobileNav from './MobileNav';
 
 const navLinks: { text: string; href: string }[] = [
-  {
-    text: 'ABOUT',
-    href: '/about',
-  },
-  {
-    text: 'PROJECTS',
-    href: '/projects',
-  },
+  { text: 'About', href: '/about' },
+  { text: 'Projects', href: '/projects' },
 ];
 
-const HAMBURGER_ICON_SIZE = 24;
+const HAMBURGER_ICON_SIZE = 20;
 
 export default function Nav() {
   const [navActive, setNavActive] = useState<boolean>(false);
 
   return (
-    <header className="fixed top-0 z-50 w-full backdrop-blur-md">
+    <header className="theme-ink fixed top-0 z-50 w-full bg-ink text-paper">
       <div
         className={cn(
-          'relative flex justify-between items-center transition-all duration-500',
-          navActive ? 'h-screen' : 'h-[4.5em] sm:h-[5em]'
+          'flex flex-col border-b border-paper/15 px-4 transition-[height] duration-300 md:px-8',
+          navActive && 'h-screen'
         )}
       >
-        {/* Mobile Nav Menu */}
-        {navActive && (
-          <MobileNav
-            className="h-full justify-center flex flex-col px-4 space-y-2"
-            closeNav={() => setNavActive(false)}
-          />
-        )}
+        <div className="flex items-start justify-between py-3 md:py-4">
+          <div className="flex flex-col gap-0.5">
+            <MicroLabel className="text-muted-dark">Here: Las Vegas</MicroLabel>
+            <MicroLabel className="text-muted-dark">
+              Now: <Time />
+            </MicroLabel>
+            <Link
+              href="/"
+              onClick={() => setNavActive(false)}
+              className="mt-1 block w-fit"
+            >
+              <StaggerReelText
+                text="KEANU"
+                initialTextColor="text-paper"
+                hoveredTextColor="text-accent-light"
+                className="font-display text-2xl font-black tracking-tight"
+              />
+            </Link>
+          </div>
 
-        {/* Left Section */}
-        <div className="absolute top-2 left-2">
-          <p className="text-xs sm:text-sm">HERE: LAS VEGAS</p>
-          <p className="text-xs sm:text-sm">
-            NOW: <Time />
-          </p>
-          <Link
-            href="/"
-            className="block w-fit transition-all hover:text-orange-200"
-            onClick={() => setNavActive(false)}
-          >
-            <StaggerReelText
-              text="KEANU"
-              initialTextColor="text-white"
-              className="text-3xl leading-none tracking-tighter font-raleway font-bold"
-            />
-          </Link>
-        </div>
+          <nav className="hidden items-center gap-6 pt-2 sm:flex">
+            {navLinks.map(({ text, href }) => (
+              <Link href={href} key={href}>
+                <StaggerReelText
+                  text={text}
+                  initialTextColor="text-paper"
+                  hoveredTextColor="text-accent-light"
+                  className="font-mono text-label uppercase"
+                />
+              </Link>
+            ))}
+          </nav>
 
-        {/* Right Section */}
-        <div className="absolute top-4 right-0 sm:hidden">
-          {/* Mobile Hamburger */}
-          <div className="rounded-full shadow-2xl transition-all hover:text-orange-200">
+          <div className="pt-1 sm:hidden">
             <Hamburger
               size={HAMBURGER_ICON_SIZE}
               toggled={navActive}
               onToggle={() => setNavActive((prev) => !prev)}
+              color="currentColor"
+              label={navActive ? 'Close menu' : 'Open menu'}
             />
           </div>
         </div>
 
-        <div className="hidden absolute right-4 sm:flex space-x-6">
-          {/* Desktop Nav Links */}
-          {navLinks.map(({ text, href }, index) => (
-            <Link href={href} key={index}>
-              <StaggerReelText
-                text={text}
-                initialTextColor="text-white"
-                className="text-lg leading-none tracking-tight font-raleway font-semibold"
-              />
-            </Link>
-          ))}
-        </div>
+        {navActive && (
+          <MobileNav
+            className="flex flex-1 flex-col justify-center gap-4 px-4"
+            closeNav={() => setNavActive(false)}
+          />
+        )}
       </div>
     </header>
   );
