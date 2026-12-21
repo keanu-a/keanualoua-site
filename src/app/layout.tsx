@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Archivo, JetBrains_Mono } from 'next/font/google';
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 
